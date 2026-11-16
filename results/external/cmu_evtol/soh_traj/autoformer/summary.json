@@ -1,0 +1,91 @@
+{
+  "external_dataset": "cmu_evtol",
+  "source_domain": "li_ion",
+  "task": "soh_traj",
+  "model": "autoformer",
+  "n_seeds": 5,
+  "seeds": {
+    "1": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "soh_traj",
+      "model": "autoformer",
+      "seed": 1,
+      "n_samples": 2200,
+      "n_batteries": 22,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 0.05399289361127245,
+      "mse": 0.004878105844586413,
+      "rmse": 0.06984343809253961,
+      "mape": 0.06279521859640279
+    },
+    "2": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "soh_traj",
+      "model": "autoformer",
+      "seed": 2,
+      "n_samples": 2200,
+      "n_batteries": 22,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 0.0689715844470521,
+      "mse": 0.007294830551462589,
+      "rmse": 0.08540978018624441,
+      "mape": 0.08005833373961907
+    },
+    "3": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "soh_traj",
+      "model": "autoformer",
+      "seed": 3,
+      "n_samples": 2200,
+      "n_batteries": 22,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 0.046947755332242644,
+      "mse": 0.003495768744085361,
+      "rmse": 0.059125026377037336,
+      "mape": 0.05448229310862656
+    },
+    "4": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "soh_traj",
+      "model": "autoformer",
+      "seed": 4,
+      "n_samples": 2200,
+      "n_batteries": 22,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 0.042821548056897515,
+      "mse": 0.0028526786779403198,
+      "rmse": 0.05341047348545339,
+      "mape": 0.04957478628773277
+    },
+    "5": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "soh_traj",
+      "model": "autoformer",
+      "seed": 5,
+      "n_samples": 2200,
+      "n_batteries": 22,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 0.05473930354359403,
+      "mse": 0.00454904539806003,
+      "rmse": 0.06744661146462459,
+      "mape": 0.06334389445283185
+    }
+  },
+  "statistics": {
+    "mean": {
+      "rmse": 0.06704706592117987,
+      "mae": 0.05349461699821175,
+      "mape": 0.06205090523704261
+    },
+    "std": {
+      "rmse": 0.01089847670951787,
+      "mae": 0.008923114298172195,
+      "mape": 0.010386825678254228
+    }
+  }
+}

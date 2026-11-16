@@ -44,6 +44,24 @@ def load_summary(domain: str, task: str, model: str) -> dict:
     return data
 
 
+def collect_external() -> dict | None:
+    root = RESULTS / 'external/cmu_evtol'
+    if not root.exists():
+        return None
+    records = {}
+    for task in TASKS:
+        records[task] = {}
+        for model, _ in MODELS:
+            path = root / task / model / 'summary.json'
+            if not path.exists():
+                return None
+            result = json.loads(path.read_text())
+            if result.get('n_seeds') != 5 or set(result.get('seeds', {})) != SEEDS:
+                raise ValueError(f'incomplete external summary: {path}')
+            records[task][model] = result['statistics']
+    return records
+
+
 def collect() -> dict:
     models = MODELS
     standard = {}
@@ -60,13 +78,17 @@ def collect() -> dict:
             model: load_summary('four_level', task, model)['statistics']
             for model, _ in models
         }
-    return {
+    summary = {
         'seeds': [1, 2, 3, 4, 5],
         'n_experiments': len(models) * 5 * (len(DOMAINS) + 1) * len(TASKS),
         'metric_order': list(METRICS),
         'standard_domains': standard,
         'four_level': four_level,
     }
+    external = collect_external()
+    if external is not None:
+        summary['external_cmu_evtol'] = external
+    return summary
 
 
 def value(stats: dict, metric: str) -> tuple[float, float]:
@@ -183,6 +205,24 @@ def results_section(summary: dict, chinese: bool) -> str:
     for task in TASKS:
         lines += [f"#### {TASK_NAMES[task][1 if chinese else 0]}", '',
                   four_level_table(summary['four_level'][task], models), '']
+    if 'external_cmu_evtol' in summary:
+        if chinese:
+            lines += [
+                '### CMU eVTOL 场景测评', '',
+                '使用已有 Li-ion 模型权重，直接测评 [CMU eVTOL](https://doi.org/10.1184/R1/14226830) 的 22 块电芯，不参与训练。容量测试的放电电流按时间做安时积分，再以 3.0 Ah 额定容量计算 SOH。SOH Point 仅评估 443 个实测容量测试点；SOH Trajectory 的圈间标签由相邻容量测试线性插值得到；RUL 仅评估 6 块实测跨过 80% SOH 的电芯，EOL 取首次低于阈值的容量测试圈。SOH Trajectory 和 RUL 使用前 100 圈构造历史观测窗口。', '',
+            ]
+        else:
+            lines += [
+                '### CMU eVTOL Scenario Evaluation', '',
+                'Existing Li-ion checkpoints are evaluated without retraining on 22 cells from [CMU eVTOL](https://doi.org/10.1184/R1/14226830). Discharge current from complete capacity tests is integrated over time and divided by the 3.0 Ah nominal capacity for SOH. SOH Point uses 443 measured capacity-test points; SOH Trajectory labels are linearly interpolated between adjacent tests; RUL uses only the six cells observed crossing 80% SOH, with EOL at the first below-threshold capacity test. SOH Trajectory and RUL use the first 100 cycles as history windows.', '',
+            ]
+        for task in TASKS:
+            lines += [f"#### {TASK_NAMES[task][1 if chinese else 0]}", '',
+                      standard_table(summary['external_cmu_evtol'][task], models), '']
+        if chinese:
+            lines += ['[RoboBATT](https://doi.org/10.5281/zenodo.21853137) 的记录中没有完整充电曲线及独立容量测试或 EOL 真值，因此当前 SOH/RUL 任务不生成误差表；原始文件已校验，适用性审计见 `results/external/robobatt/eligibility.json`。', '']
+        else:
+            lines += ['[RoboBATT](https://doi.org/10.5281/zenodo.21853137) contains neither complete charge curves nor independent capacity-test or EOL targets, so the current SOH/RUL tasks do not yield error tables for it. The downloaded release was verified; the eligibility audit is in `results/external/robobatt/eligibility.json`.', '']
     return '\n'.join(lines).rstrip() + '\n\n'
 
 

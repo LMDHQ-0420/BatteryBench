@@ -1,0 +1,14 @@
+{
+  "external_dataset": "cmu_evtol",
+  "source_domain": "li_ion",
+  "task": "soh_point",
+  "model": "batlinet",
+  "seed": 1,
+  "n_samples": 443,
+  "n_batteries": 22,
+  "soh_labels": "measured capacity tests",
+  "mae": 0.2203635528313656,
+  "mse": 0.05346112357352755,
+  "rmse": 0.23121661612766403,
+  "mape": 0.2529927160579815
+}

@@ -1,0 +1,15 @@
+{
+  "external_dataset": "cmu_evtol",
+  "source_domain": "li_ion",
+  "task": "rul",
+  "model": "dlinear",
+  "seed": 2,
+  "n_samples": 600,
+  "n_batteries": 6,
+  "soh_labels": "interpolated between measured capacity tests",
+  "mae": 530.6544696044922,
+  "mse": 314540.33276941534,
+  "rmse": 560.8389543972631,
+  "mape": 0.39863598605687145,
+  "acc15": 0.0
+}

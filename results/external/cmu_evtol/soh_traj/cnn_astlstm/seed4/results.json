@@ -1,0 +1,14 @@
+{
+  "external_dataset": "cmu_evtol",
+  "source_domain": "li_ion",
+  "task": "soh_traj",
+  "model": "cnn_astlstm",
+  "seed": 4,
+  "n_samples": 2200,
+  "n_batteries": 22,
+  "soh_labels": "interpolated between measured capacity tests",
+  "mae": 0.020281885357658225,
+  "mse": 0.0006349351241861023,
+  "rmse": 0.0251979190447565,
+  "mape": 0.022789934683613195
+}

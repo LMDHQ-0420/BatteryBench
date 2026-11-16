@@ -1,0 +1,96 @@
+{
+  "external_dataset": "cmu_evtol",
+  "source_domain": "li_ion",
+  "task": "rul",
+  "model": "itransformer",
+  "n_seeds": 5,
+  "seeds": {
+    "1": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "rul",
+      "model": "itransformer",
+      "seed": 1,
+      "n_samples": 600,
+      "n_batteries": 6,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 262.9378084309896,
+      "mse": 116789.27108059726,
+      "rmse": 341.74445288928575,
+      "mape": 0.20730421481624875,
+      "acc15": 0.465
+    },
+    "2": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "rul",
+      "model": "itransformer",
+      "seed": 2,
+      "n_samples": 600,
+      "n_batteries": 6,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 235.3295962524414,
+      "mse": 93968.0302990814,
+      "rmse": 306.54205306789703,
+      "mape": 0.1969326504994955,
+      "acc15": 0.515
+    },
+    "3": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "rul",
+      "model": "itransformer",
+      "seed": 3,
+      "n_samples": 600,
+      "n_batteries": 6,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 252.0552293395996,
+      "mse": 95520.24967354102,
+      "rmse": 309.06350427305557,
+      "mape": 0.19588299091278705,
+      "acc15": 0.43333333333333335
+    },
+    "4": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "rul",
+      "model": "itransformer",
+      "seed": 4,
+      "n_samples": 600,
+      "n_batteries": 6,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 361.15124562581383,
+      "mse": 170453.20945405905,
+      "rmse": 412.85979394227655,
+      "mape": 0.27668534695176866,
+      "acc15": 0.23666666666666666
+    },
+    "5": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "rul",
+      "model": "itransformer",
+      "seed": 5,
+      "n_samples": 600,
+      "n_batteries": 6,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 343.4190358479818,
+      "mse": 175243.10851227274,
+      "rmse": 418.62048267168285,
+      "mape": 0.2706430405636128,
+      "acc15": 0.3233333333333333
+    }
+  },
+  "statistics": {
+    "mean": {
+      "rmse": 357.76605736883954,
+      "mae": 290.9785830993652,
+      "mape": 0.22948964874878258
+    },
+    "std": {
+      "rmse": 48.97164484338361,
+      "mae": 51.131841155057785,
+      "mape": 0.03633894509040368
+    }
+  }
+}

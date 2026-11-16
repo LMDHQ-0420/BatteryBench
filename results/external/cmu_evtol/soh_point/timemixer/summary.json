@@ -1,0 +1,91 @@
+{
+  "external_dataset": "cmu_evtol",
+  "source_domain": "li_ion",
+  "task": "soh_point",
+  "model": "timemixer",
+  "n_seeds": 5,
+  "seeds": {
+    "1": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "soh_point",
+      "model": "timemixer",
+      "seed": 1,
+      "n_samples": 443,
+      "n_batteries": 22,
+      "soh_labels": "measured capacity tests",
+      "mae": 0.18380632384366968,
+      "mse": 0.04531827075044018,
+      "rmse": 0.21288088394790214,
+      "mape": 0.21301070945944145
+    },
+    "2": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "soh_point",
+      "model": "timemixer",
+      "seed": 2,
+      "n_samples": 443,
+      "n_batteries": 22,
+      "soh_labels": "measured capacity tests",
+      "mae": 0.14920080871937239,
+      "mse": 0.027944055031826398,
+      "rmse": 0.1671647541553733,
+      "mape": 0.17137302272186142
+    },
+    "3": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "soh_point",
+      "model": "timemixer",
+      "seed": 3,
+      "n_samples": 443,
+      "n_batteries": 22,
+      "soh_labels": "measured capacity tests",
+      "mae": 0.15457433711056245,
+      "mse": 0.03083430061946049,
+      "rmse": 0.1755969835146962,
+      "mape": 0.17942049901059978
+    },
+    "4": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "soh_point",
+      "model": "timemixer",
+      "seed": 4,
+      "n_samples": 443,
+      "n_batteries": 22,
+      "soh_labels": "measured capacity tests",
+      "mae": 0.1892696201263109,
+      "mse": 0.04686741003060394,
+      "rmse": 0.21648882195301433,
+      "mape": 0.22023400489110778
+    },
+    "5": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "soh_point",
+      "model": "timemixer",
+      "seed": 5,
+      "n_samples": 443,
+      "n_batteries": 22,
+      "soh_labels": "measured capacity tests",
+      "mae": 0.17581488430903675,
+      "mse": 0.04342389951253535,
+      "rmse": 0.20838401933098263,
+      "mape": 0.20446451031655508
+    }
+  },
+  "statistics": {
+    "mean": {
+      "rmse": 0.1961030925803937,
+      "mae": 0.17053319482179044,
+      "mape": 0.1977005492799131
+    },
+    "std": {
+      "rmse": 0.020522287138104237,
+      "mae": 0.01590522975208391,
+      "mape": 0.019053648930969867
+    }
+  }
+}

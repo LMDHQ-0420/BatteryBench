@@ -41,7 +41,9 @@ def _load_battery(
         return None
 
     full_len = len(soh_raw)
-    eol = compute_eol(soh_raw, threshold=soh_threshold, fallback_total=False)
+    eol = cell.get('eol_cycle')
+    if eol is None:
+        eol = compute_eol(soh_raw, threshold=soh_threshold, fallback_total=False)
     source = Path(pkl_path)
     dataset_name = source.parent.name
     metadata = {

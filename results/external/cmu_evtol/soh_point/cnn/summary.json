@@ -1,0 +1,91 @@
+{
+  "external_dataset": "cmu_evtol",
+  "source_domain": "li_ion",
+  "task": "soh_point",
+  "model": "cnn",
+  "n_seeds": 5,
+  "seeds": {
+    "1": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "soh_point",
+      "model": "cnn",
+      "seed": 1,
+      "n_samples": 443,
+      "n_batteries": 22,
+      "soh_labels": "measured capacity tests",
+      "mae": 0.1704492943685157,
+      "mse": 0.03728580296513809,
+      "rmse": 0.19309532093020298,
+      "mape": 0.19763973478469035
+    },
+    "2": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "soh_point",
+      "model": "cnn",
+      "seed": 2,
+      "n_samples": 443,
+      "n_batteries": 22,
+      "soh_labels": "measured capacity tests",
+      "mae": 0.1860961885134738,
+      "mse": 0.04476532985274086,
+      "rmse": 0.21157818850897853,
+      "mape": 0.2160891433066282
+    },
+    "3": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "soh_point",
+      "model": "cnn",
+      "seed": 3,
+      "n_samples": 443,
+      "n_batteries": 22,
+      "soh_labels": "measured capacity tests",
+      "mae": 0.203635926844035,
+      "mse": 0.05058376160689962,
+      "rmse": 0.224908340456506,
+      "mape": 0.2354763909085974
+    },
+    "4": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "soh_point",
+      "model": "cnn",
+      "seed": 4,
+      "n_samples": 443,
+      "n_batteries": 22,
+      "soh_labels": "measured capacity tests",
+      "mae": 0.19255043778139636,
+      "mse": 0.046320340353140504,
+      "rmse": 0.21522160754241315,
+      "mape": 0.2229298085517376
+    },
+    "5": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "soh_point",
+      "model": "cnn",
+      "seed": 5,
+      "n_samples": 443,
+      "n_batteries": 22,
+      "soh_labels": "measured capacity tests",
+      "mae": 0.2049047889747146,
+      "mse": 0.056964272755125014,
+      "rmse": 0.23867189351728246,
+      "mape": 0.23958005460200174
+    }
+  },
+  "statistics": {
+    "mean": {
+      "rmse": 0.21669507019107664,
+      "mae": 0.19152732729642707,
+      "mape": 0.22234302643073106
+    },
+    "std": {
+      "rmse": 0.0150714319655828,
+      "mae": 0.012652289592106656,
+      "mape": 0.014962007807927896
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "external_dataset": "cmu_evtol",
+  "source_domain": "li_ion",
+  "task": "rul",
+  "model": "bigru",
+  "n_seeds": 5,
+  "seeds": {
+    "1": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "rul",
+      "model": "bigru",
+      "seed": 1,
+      "n_samples": 600,
+      "n_batteries": 6,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 223.49413584391277,
+      "mse": 82026.85159439742,
+      "rmse": 286.40330234548173,
+      "mape": 0.1681605194649248,
+      "acc15": 0.47333333333333333
+    },
+    "2": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "rul",
+      "model": "bigru",
+      "seed": 2,
+      "n_samples": 600,
+      "n_batteries": 6,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 546.9610587565104,
+      "mse": 329377.0419671219,
+      "rmse": 573.9137931493909,
+      "mape": 0.4179050211733347,
+      "acc15": 0.013333333333333334
+    },
+    "3": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "rul",
+      "model": "bigru",
+      "seed": 3,
+      "n_samples": 600,
+      "n_batteries": 6,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 597.8070433044434,
+      "mse": 392904.09322378325,
+      "rmse": 626.8206228449916,
+      "mape": 0.4557790922056675,
+      "acc15": 0.0
+    },
+    "4": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "rul",
+      "model": "bigru",
+      "seed": 4,
+      "n_samples": 600,
+      "n_batteries": 6,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 526.3792680358887,
+      "mse": 300215.2846432059,
+      "rmse": 547.919049352371,
+      "mape": 0.40350212606798935,
+      "acc15": 0.0
+    },
+    "5": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "rul",
+      "model": "bigru",
+      "seed": 5,
+      "n_samples": 600,
+      "n_batteries": 6,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 330.8788706970215,
+      "mse": 139959.57782652773,
+      "rmse": 374.1117183763798,
+      "mape": 0.24463255077772697,
+      "acc15": 0.3016666666666667
+    }
+  },
+  "statistics": {
+    "mean": {
+      "rmse": 481.833697213723,
+      "mae": 445.10407532755545,
+      "mape": 0.3379958619379287
+    },
+    "std": {
+      "rmse": 129.35554908994638,
+      "mae": 143.14821766463228,
+      "mape": 0.11145419249719508
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "external_dataset": "cmu_evtol",
+  "source_domain": "li_ion",
+  "task": "rul",
+  "model": "autoformer",
+  "n_seeds": 5,
+  "seeds": {
+    "1": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "rul",
+      "model": "autoformer",
+      "seed": 1,
+      "n_samples": 600,
+      "n_batteries": 6,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 1345.1512812296548,
+      "mse": 2085684.9449995097,
+      "rmse": 1444.1900653998107,
+      "mape": 1.075084533361358,
+      "acc15": 0.03
+    },
+    "2": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "rul",
+      "model": "autoformer",
+      "seed": 2,
+      "n_samples": 600,
+      "n_batteries": 6,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 1363.5116405232748,
+      "mse": 2247973.2083772467,
+      "rmse": 1499.3242505799894,
+      "mape": 1.0797365003304298,
+      "acc15": 0.045
+    },
+    "3": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "rul",
+      "model": "autoformer",
+      "seed": 3,
+      "n_samples": 600,
+      "n_batteries": 6,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 1206.7582794189452,
+      "mse": 1769875.4822459714,
+      "rmse": 1330.366672104338,
+      "mape": 0.9586241716175061,
+      "acc15": 0.03666666666666667
+    },
+    "4": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "rul",
+      "model": "autoformer",
+      "seed": 4,
+      "n_samples": 600,
+      "n_batteries": 6,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 1515.762345275879,
+      "mse": 2640887.966704159,
+      "rmse": 1625.0809108177227,
+      "mape": 1.2035867010431858,
+      "acc15": 0.03333333333333333
+    },
+    "5": {
+      "external_dataset": "cmu_evtol",
+      "source_domain": "li_ion",
+      "task": "rul",
+      "model": "autoformer",
+      "seed": 5,
+      "n_samples": 600,
+      "n_batteries": 6,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 1283.817997639974,
+      "mse": 2000564.8290984726,
+      "rmse": 1414.4132455186048,
+      "mape": 1.0251630979953654,
+      "acc15": 0.03666666666666667
+    }
+  },
+  "statistics": {
+    "mean": {
+      "rmse": 1462.675028884093,
+      "mae": 1343.0003088175456,
+      "mape": 1.068439000869569
+    },
+    "std": {
+      "rmse": 97.87260170236259,
+      "mae": 102.30982277656297,
+      "mape": 0.08045967679729096
+    }
+  }
+}

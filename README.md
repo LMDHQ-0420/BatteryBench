@@ -1245,6 +1245,81 @@ Four-Level tables use a two-row header: the first row gives the generalization l
 </tbody>
 </table>
 
+### CMU eVTOL Scenario Evaluation
+
+Existing Li-ion checkpoints are evaluated without retraining on 22 cells from [CMU eVTOL](https://doi.org/10.1184/R1/14226830). Discharge current from complete capacity tests is integrated over time and divided by the 3.0 Ah nominal capacity for SOH. SOH Point uses 443 measured capacity-test points; SOH Trajectory labels are linearly interpolated between adjacent tests; RUL uses only the six cells observed crossing 80% SOH, with EOL at the first below-threshold capacity test. SOH Trajectory and RUL use the first 100 cycles as history windows.
+
+#### SOH Trajectory
+
+| Model | RMSE | MAE | MAPE |
+|:---:|:---:|:---:|:---:|
+| PatchTST | 0.0877 ± 0.0166 | 0.0763 ± 0.0146 | 8.38 ± 1.60% |
+| Autoformer | 0.0670 ± 0.0109 | 0.0535 ± 0.0089 | 6.21 ± 1.04% |
+| Severson | 0.0622 ± 0.0000 | 0.0538 ± 0.0000 | 5.98 ± 0.00% |
+| HCNN | 0.0515 ± 0.0131 | 0.0418 ± 0.0103 | 4.81 ± 1.20% |
+| DLinear | 0.0460 ± 0.0008 | 0.0363 ± 0.0007 | 4.18 ± 0.08% |
+| MLP | 0.0445 ± 0.0039 | 0.0363 ± 0.0037 | 4.16 ± 0.41% |
+| Transformer | 0.0377 ± 0.0040 | 0.0298 ± 0.0039 | 3.38 ± 0.44% |
+| MICN | 0.0369 ± 0.0040 | 0.0292 ± 0.0030 | 3.35 ± 0.35% |
+| GRU | 0.0357 ± 0.0020 | 0.0288 ± 0.0013 | 3.24 ± 0.17% |
+| LSTM | 0.0370 ± 0.0066 | 0.0264 ± 0.0041 | 3.03 ± 0.48% |
+| BiLSTM | 0.0317 ± 0.0058 | 0.0236 ± 0.0048 | 2.70 ± 0.56% |
+| BiGRU | 0.0273 ± 0.0049 | 0.0210 ± 0.0040 | 2.38 ± 0.45% |
+| TimeMixer | 0.0283 ± 0.0033 | 0.0209 ± 0.0023 | 2.37 ± 0.25% |
+| CNN | 0.0274 ± 0.0036 | 0.0204 ± 0.0027 | 2.34 ± 0.31% |
+| iTransformer | 0.0235 ± 0.0021 | 0.0186 ± 0.0018 | 2.11 ± 0.20% |
+| CNN-ASTLSTM | 0.0237 ± 0.0015 | 0.0183 ± 0.0016 | 2.04 ± 0.17% |
+| IC2ML | 0.0238 ± 0.0038 | 0.0175 ± 0.0025 | 1.98 ± 0.28% |
+| BatLiNet | **0.0210 ± 0.0018** | **0.0155 ± 0.0015** | **1.77 ± 0.17%** |
+
+#### SOH Point
+
+| Model | RMSE | MAE | MAPE |
+|:---:|:---:|:---:|:---:|
+| DLinear | 0.3502 ± 0.0093 | 0.3483 ± 0.0093 | 39.10 ± 1.04% |
+| MICN | 0.3377 ± 0.0092 | 0.2998 ± 0.0096 | 34.72 ± 1.10% |
+| Autoformer | 0.2921 ± 0.0024 | 0.2843 ± 0.0024 | 31.57 ± 0.28% |
+| Severson | 0.2859 ± 0.0000 | 0.2806 ± 0.0000 | 31.66 ± 0.00% |
+| IC2ML | 0.2271 ± 0.0226 | 0.1947 ± 0.0219 | 22.60 ± 2.49% |
+| BatLiNet | 0.2195 ± 0.0143 | 0.2140 ± 0.0135 | 24.34 ± 1.55% |
+| Transformer | 0.2291 ± 0.0194 | 0.1932 ± 0.0126 | 22.58 ± 1.51% |
+| BiLSTM | 0.2226 ± 0.0229 | 0.1932 ± 0.0261 | 22.31 ± 2.86% |
+| GRU | 0.2257 ± 0.0261 | 0.1813 ± 0.0254 | 21.28 ± 2.85% |
+| CNN | 0.2167 ± 0.0151 | 0.1915 ± 0.0127 | 22.23 ± 1.50% |
+| CNN-ASTLSTM | 0.2052 ± 0.0150 | 0.1765 ± 0.0139 | 20.57 ± 1.57% |
+| TimeMixer | 0.1961 ± 0.0205 | 0.1705 ± 0.0159 | 19.77 ± 1.91% |
+| BiGRU | 0.1962 ± 0.0212 | 0.1702 ± 0.0210 | 19.45 ± 2.51% |
+| MLP | 0.1915 ± 0.0308 | 0.1580 ± 0.0277 | 18.42 ± 3.14% |
+| iTransformer | 0.1723 ± 0.0129 | 0.1454 ± 0.0079 | 16.95 ± 0.97% |
+| LSTM | 0.1691 ± 0.0231 | 0.1395 ± 0.0207 | 16.32 ± 2.45% |
+| HCNN | 0.1649 ± 0.0087 | 0.1344 ± 0.0060 | 15.79 ± 0.71% |
+| PatchTST | **0.1647 ± 0.0198** | **0.1192 ± 0.0144** | **14.04 ± 1.67%** |
+
+#### RUL
+
+| Model | RMSE | MAE | MAPE |
+|:---:|:---:|:---:|:---:|
+| Autoformer | 1462.6750 ± 97.8726 | 1343.0003 ± 102.3098 | 106.84 ± 8.05% |
+| PatchTST | 795.6960 ± 205.9168 | 732.6275 ± 221.7531 | 56.27 ± 17.10% |
+| HCNN | 789.3644 ± 383.4223 | 729.3890 ± 408.3823 | 56.59 ± 31.31% |
+| LSTM | 770.6722 ± 177.1182 | 631.6991 ± 135.7062 | 46.79 ± 9.61% |
+| CNN-ASTLSTM | 620.1468 ± 109.3315 | 590.5104 ± 106.2940 | 44.67 ± 8.08% |
+| DLinear | 568.4993 ± 4.4206 | 538.4981 ± 4.6246 | 40.49 ± 0.37% |
+| GRU | 594.2759 ± 269.0545 | 510.1978 ± 231.6563 | 39.00 ± 17.12% |
+| IC2ML | 633.4777 ± 178.7576 | 474.1418 ± 132.8518 | 35.59 ± 9.41% |
+| Transformer | 507.9247 ± 200.0562 | 466.5597 ± 213.2595 | 36.20 ± 16.21% |
+| BiGRU | 481.8337 ± 129.3555 | 445.1041 ± 143.1482 | 33.80 ± 11.15% |
+| MICN | 496.0007 ± 205.0290 | 428.1433 ± 175.6555 | 33.38 ± 13.40% |
+| BiLSTM | 471.9702 ± 111.2346 | 385.7666 ± 103.9170 | 29.02 ± 7.57% |
+| CNN | 411.4537 ± 151.2530 | 366.8407 ± 161.7878 | 27.56 ± 12.17% |
+| MLP | 401.3388 ± 42.0234 | 340.7860 ± 41.9849 | 26.91 ± 3.22% |
+| iTransformer | 357.7661 ± 48.9716 | 290.9786 ± 51.1318 | 22.95 ± 3.63% |
+| TimeMixer | 340.0549 ± 105.0063 | 272.6576 ± 79.8801 | 21.26 ± 5.96% |
+| BatLiNet | 257.7400 ± 33.6640 | 202.4335 ± 22.8622 | 15.73 ± 1.67% |
+| Severson | **212.2515 ± 0.0000** | **135.1538 ± 0.0000** | **11.54 ± 0.00%** |
+
+[RoboBATT](https://doi.org/10.5281/zenodo.21853137) contains neither complete charge curves nor independent capacity-test or EOL targets, so the current SOH/RUL tasks do not yield error tables for it. The downloaded release was verified; the eligibility audit is in `results/external/robobatt/eligibility.json`.
+
 ## Installation
 
     conda create -n BatteryBench python=3.11
