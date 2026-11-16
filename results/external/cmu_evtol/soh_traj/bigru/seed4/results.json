@@ -1,14 +1,15 @@
 {
   "external_dataset": "cmu_evtol",
-  "source_domain": "li_ion",
+  "source_domain": "four_level",
   "task": "soh_traj",
   "model": "bigru",
   "seed": 4,
   "n_samples": 2200,
   "n_batteries": 22,
   "soh_labels": "interpolated between measured capacity tests",
-  "mae": 0.013540083468650358,
-  "mse": 0.0003214638370823135,
-  "rmse": 0.01792941262513397,
-  "mape": 0.01534486803145393
+  "mae": 0.029982782166173658,
+  "mse": 0.0011338995619772864,
+  "rmse": 0.03367342515957185,
+  "mape": 0.03370771294202367,
+  "checkpoint": "results/four_level/soh_traj/bigru/seed4/best.pt"
 }

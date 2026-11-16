@@ -1,91 +1,96 @@
 {
   "external_dataset": "cmu_evtol",
-  "source_domain": "li_ion",
+  "source_domain": "four_level",
   "task": "soh_point",
   "model": "lstm",
   "n_seeds": 5,
   "seeds": {
     "1": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_point",
       "model": "lstm",
       "seed": 1,
       "n_samples": 443,
       "n_batteries": 22,
       "soh_labels": "measured capacity tests",
-      "mae": 0.11618081455036965,
-      "mse": 0.024871248733101533,
-      "rmse": 0.15770621019193104,
-      "mape": 0.13699078462035996
+      "mae": 0.307420794231897,
+      "mse": 0.0989666888966309,
+      "rmse": 0.3145897151793601,
+      "mape": 0.3417463964802749,
+      "checkpoint": "results/four_level/soh_point/lstm/seed1/best.pt"
     },
     "2": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_point",
       "model": "lstm",
       "seed": 2,
       "n_samples": 443,
       "n_batteries": 22,
       "soh_labels": "measured capacity tests",
-      "mae": 0.17400106007304741,
-      "mse": 0.0441434419893256,
-      "rmse": 0.21010340784795853,
-      "mape": 0.20463338628678415
+      "mae": 0.3032902519536072,
+      "mse": 0.0964441211005431,
+      "rmse": 0.31055453804532157,
+      "mape": 0.33707730570914607,
+      "checkpoint": "results/four_level/soh_point/lstm/seed2/best.pt"
     },
     "3": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_point",
       "model": "lstm",
       "seed": 3,
       "n_samples": 443,
       "n_batteries": 22,
       "soh_labels": "measured capacity tests",
-      "mae": 0.13290379709368635,
-      "mse": 0.02177927723883259,
-      "rmse": 0.14757803779300152,
-      "mape": 0.1537297794067764
+      "mae": 0.30646807358980716,
+      "mse": 0.09838182430030801,
+      "rmse": 0.3136587704820447,
+      "mape": 0.3406694581855561,
+      "checkpoint": "results/four_level/soh_point/lstm/seed3/best.pt"
     },
     "4": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_point",
       "model": "lstm",
       "seed": 4,
       "n_samples": 443,
       "n_batteries": 22,
       "soh_labels": "measured capacity tests",
-      "mae": 0.12401829703666825,
-      "mse": 0.022983695054387406,
-      "rmse": 0.15160374353685138,
-      "mape": 0.14475215179356962
+      "mae": 0.30730009482622683,
+      "mse": 0.09889249245066857,
+      "rmse": 0.3144717673347936,
+      "mape": 0.3416099600409102,
+      "checkpoint": "results/four_level/soh_point/lstm/seed4/best.pt"
     },
     "5": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_point",
       "model": "lstm",
       "seed": 5,
       "n_samples": 443,
       "n_batteries": 22,
       "soh_labels": "measured capacity tests",
-      "mae": 0.1506087455738748,
-      "mse": 0.031804063485057425,
-      "rmse": 0.1783369380836663,
-      "mape": 0.17573967511322708
+      "mae": 0.30524975465059817,
+      "mse": 0.09763655688471093,
+      "rmse": 0.31246848942687155,
+      "mape": 0.33929229234821534,
+      "checkpoint": "results/four_level/soh_point/lstm/seed5/best.pt"
     }
   },
   "statistics": {
     "mean": {
-      "rmse": 0.16906566749068172,
-      "mae": 0.1395425428655293,
-      "mape": 0.16316915544414345
+      "rmse": 0.3131486560936783,
+      "mae": 0.30594579385042725,
+      "mape": 0.3400790825528205
     },
     "std": {
-      "rmse": 0.023089941014891004,
-      "mae": 0.02069152364796957,
-      "mape": 0.024457699591540503
+      "rmse": 0.001501969805119611,
+      "mae": 0.0015374593794972055,
+      "mape": 0.0017379164565210748
     }
   }
 }

@@ -1,91 +1,96 @@
 {
   "external_dataset": "cmu_evtol",
-  "source_domain": "li_ion",
+  "source_domain": "four_level",
   "task": "soh_traj",
   "model": "bilstm",
   "n_seeds": 5,
   "seeds": {
     "1": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_traj",
       "model": "bilstm",
       "seed": 1,
       "n_samples": 2200,
       "n_batteries": 22,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 0.020475399726607713,
-      "mse": 0.0009639741944224811,
-      "rmse": 0.031047933818894955,
-      "mape": 0.023524461287660215
+      "mae": 0.02392054466254781,
+      "mse": 0.0009363221963378853,
+      "rmse": 0.030599382286867906,
+      "mape": 0.02721217102228338,
+      "checkpoint": "results/four_level/soh_traj/bilstm/seed1/best.pt"
     },
     "2": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_traj",
       "model": "bilstm",
       "seed": 2,
       "n_samples": 2200,
       "n_batteries": 22,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 0.01579942894379682,
-      "mse": 0.0004330475126474223,
-      "rmse": 0.02080979367142842,
-      "mape": 0.017884021597109227
+      "mae": 0.03310561339649061,
+      "mse": 0.0020254340307005346,
+      "rmse": 0.04500482230495455,
+      "mape": 0.03804732488467287,
+      "checkpoint": "results/four_level/soh_traj/bilstm/seed2/best.pt"
     },
     "3": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_traj",
       "model": "bilstm",
       "seed": 3,
       "n_samples": 2200,
       "n_batteries": 22,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 0.02839368102479854,
-      "mse": 0.001296682480470294,
-      "rmse": 0.03600947764784007,
-      "mape": 0.032409905930847006
+      "mae": 0.019136871933909623,
+      "mse": 0.0006080703940527346,
+      "rmse": 0.024659083398470727,
+      "mape": 0.02151946208802596,
+      "checkpoint": "results/four_level/soh_traj/bilstm/seed3/best.pt"
     },
     "4": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_traj",
       "model": "bilstm",
       "seed": 4,
       "n_samples": 2200,
       "n_batteries": 22,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 0.025367372210231248,
-      "mse": 0.0011553575464057061,
-      "rmse": 0.033990550839986484,
-      "mape": 0.02909507879239537
+      "mae": 0.02442715068084899,
+      "mse": 0.001234604998598307,
+      "rmse": 0.035136946347090366,
+      "mape": 0.027867857612713938,
+      "checkpoint": "results/four_level/soh_traj/bilstm/seed4/best.pt"
     },
     "5": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_traj",
       "model": "bilstm",
       "seed": 5,
       "n_samples": 2200,
       "n_batteries": 22,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 0.027966626307071727,
-      "mse": 0.0013312943304877856,
-      "rmse": 0.0364869062882534,
-      "mape": 0.03211772280522313
+      "mae": 0.020772736247249516,
+      "mse": 0.0008064531248847711,
+      "rmse": 0.028398118333522928,
+      "mape": 0.023479289240253443,
+      "checkpoint": "results/four_level/soh_traj/bilstm/seed5/best.pt"
     }
   },
   "statistics": {
     "mean": {
-      "rmse": 0.03166893245328067,
-      "mae": 0.023600501642501208,
-      "mape": 0.02700623808264699
+      "rmse": 0.032759670534181294,
+      "mae": 0.02427258338420931,
+      "mape": 0.02762522096958992
     },
     "std": {
-      "rmse": 0.00575759760284481,
-      "mae": 0.004812118909913887,
-      "mape": 0.005568262943730789
+      "rmse": 0.0069986381108570195,
+      "mae": 0.004833108804722416,
+      "mape": 0.0057152213297554785
     }
   }
 }

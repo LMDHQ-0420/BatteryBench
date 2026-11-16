@@ -1,91 +1,96 @@
 {
   "external_dataset": "cmu_evtol",
-  "source_domain": "li_ion",
+  "source_domain": "four_level",
   "task": "soh_traj",
   "model": "batlinet",
   "n_seeds": 5,
   "seeds": {
     "1": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_traj",
       "model": "batlinet",
       "seed": 1,
       "n_samples": 2200,
       "n_batteries": 22,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 0.016578188091585216,
-      "mse": 0.00044957197636224367,
-      "rmse": 0.02120311242158197,
-      "mape": 0.018814866101903797
+      "mae": 0.017701034997140482,
+      "mse": 0.00046473978512405207,
+      "rmse": 0.021557824220548142,
+      "mape": 0.01988147511357447,
+      "checkpoint": "results/four_level/soh_traj/batlinet/seed1/best.pt"
     },
     "2": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_traj",
       "model": "batlinet",
       "seed": 2,
       "n_samples": 2200,
       "n_batteries": 22,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 0.014883657743326869,
-      "mse": 0.0004236011163159978,
-      "rmse": 0.020581572250826654,
-      "mape": 0.0170148918204875
+      "mae": 0.01740703368289527,
+      "mse": 0.0004142923020918255,
+      "rmse": 0.0203541716139917,
+      "mape": 0.01959737045583181,
+      "checkpoint": "results/four_level/soh_traj/batlinet/seed2/best.pt"
     },
     "3": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_traj",
       "model": "batlinet",
       "seed": 3,
       "n_samples": 2200,
       "n_batteries": 22,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 0.017619109822090605,
-      "mse": 0.0005699558644406699,
-      "rmse": 0.023873748437157286,
-      "mape": 0.020198661177033502
+      "mae": 0.01885756482619486,
+      "mse": 0.000488126151770597,
+      "rmse": 0.022093577161034765,
+      "mape": 0.021243579522926735,
+      "checkpoint": "results/four_level/soh_traj/batlinet/seed3/best.pt"
     },
     "4": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_traj",
       "model": "batlinet",
       "seed": 4,
       "n_samples": 2200,
       "n_batteries": 22,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 0.014890650134039058,
-      "mse": 0.00043608492023246894,
-      "rmse": 0.020882646389585514,
-      "mape": 0.01700121447409922
+      "mae": 0.012862077987505152,
+      "mse": 0.0002651575450560058,
+      "rmse": 0.016283658835040907,
+      "mape": 0.014575281652095581,
+      "checkpoint": "results/four_level/soh_traj/batlinet/seed4/best.pt"
     },
     "5": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_traj",
       "model": "batlinet",
       "seed": 5,
       "n_samples": 2200,
       "n_batteries": 22,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 0.013434221590009636,
-      "mse": 0.00033336407205159413,
-      "rmse": 0.01825826037856822,
-      "mape": 0.01528841802259162
+      "mae": 0.017249576457423556,
+      "mse": 0.0004103578363633828,
+      "rmse": 0.02025729094334637,
+      "mape": 0.019307601055852927,
+      "checkpoint": "results/four_level/soh_traj/batlinet/seed5/best.pt"
     }
   },
   "statistics": {
     "mean": {
-      "rmse": 0.02095986797554393,
-      "mae": 0.015481165476210276,
-      "mape": 0.017663610319223127
+      "rmse": 0.020109304554792377,
+      "mae": 0.016815457590231862,
+      "mape": 0.018921061560056303
     },
     "std": {
-      "rmse": 0.001788721422794203,
-      "mae": 0.0014608194808514142,
-      "mape": 0.0016883728925244966
+      "rmse": 0.002037300764192468,
+      "mae": 0.002055338466254049,
+      "mape": 0.002271963617419438
     }
   }
 }

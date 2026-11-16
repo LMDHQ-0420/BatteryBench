@@ -56,8 +56,9 @@ def collect_external() -> dict | None:
             if not path.exists():
                 return None
             result = json.loads(path.read_text())
-            if result.get('n_seeds') != 5 or set(result.get('seeds', {})) != SEEDS:
-                raise ValueError(f'incomplete external summary: {path}')
+            if (result.get('n_seeds') != 5 or set(result.get('seeds', {})) != SEEDS
+                    or result.get('source_domain') != 'four_level'):
+                raise ValueError(f'incomplete or wrong-checkpoint external summary: {path}')
             records[task][model] = result['statistics']
     return records
 
@@ -209,20 +210,20 @@ def results_section(summary: dict, chinese: bool) -> str:
         if chinese:
             lines += [
                 '### CMU eVTOL 场景测评', '',
-                '使用已有 Li-ion 模型权重，直接测评 [CMU eVTOL](https://doi.org/10.1184/R1/14226830) 的 22 块电芯，不参与训练。容量测试的放电电流按时间做安时积分，再以 3.0 Ah 额定容量计算 SOH。SOH Point 仅评估 443 个实测容量测试点；SOH Trajectory 的圈间标签由相邻容量测试线性插值得到；RUL 仅评估 6 块实测跨过 80% SOH 的电芯，EOL 取首次低于阈值的容量测试圈。SOH Trajectory 和 RUL 使用前 100 圈构造历史观测窗口。', '',
+                '使用已有 Four-Level 模型权重，直接测评 [CMU eVTOL](https://doi.org/10.1184/R1/14226830) 的 22 块电芯，不参与训练。容量测试的放电电流按时间做安时积分，再以 3.0 Ah 额定容量计算 SOH。SOH Point 仅评估 443 个实测容量测试点；SOH Trajectory 的圈间标签由相邻容量测试线性插值得到；RUL 仅评估 6 块实测跨过 80% SOH 的电芯，EOL 取首次低于阈值的容量测试圈。SOH Trajectory 和 RUL 使用前 100 圈构造历史观测窗口。', '',
             ]
         else:
             lines += [
                 '### CMU eVTOL Scenario Evaluation', '',
-                'Existing Li-ion checkpoints are evaluated without retraining on 22 cells from [CMU eVTOL](https://doi.org/10.1184/R1/14226830). Discharge current from complete capacity tests is integrated over time and divided by the 3.0 Ah nominal capacity for SOH. SOH Point uses 443 measured capacity-test points; SOH Trajectory labels are linearly interpolated between adjacent tests; RUL uses only the six cells observed crossing 80% SOH, with EOL at the first below-threshold capacity test. SOH Trajectory and RUL use the first 100 cycles as history windows.', '',
+                'Existing Four-Level checkpoints are evaluated without retraining on 22 cells from [CMU eVTOL](https://doi.org/10.1184/R1/14226830). Discharge current from complete capacity tests is integrated over time and divided by the 3.0 Ah nominal capacity for SOH. SOH Point uses 443 measured capacity-test points; SOH Trajectory labels are linearly interpolated between adjacent tests; RUL uses only the six cells observed crossing 80% SOH, with EOL at the first below-threshold capacity test. SOH Trajectory and RUL use the first 100 cycles as history windows.', '',
             ]
         for task in TASKS:
             lines += [f"#### {TASK_NAMES[task][1 if chinese else 0]}", '',
                       standard_table(summary['external_cmu_evtol'][task], models), '']
         if chinese:
-            lines += ['[RoboBATT](https://doi.org/10.5281/zenodo.21853137) 的记录中没有完整充电曲线及独立容量测试或 EOL 真值，因此当前 SOH/RUL 任务不生成误差表；原始文件已校验，适用性审计见 `results/external/robobatt/eligibility.json`。', '']
+            lines += ['[RoboBATT](https://doi.org/10.5281/zenodo.21853137) 的放电电流可以按时间积分，得到观测区间的安时吞吐量；数据不含完整充电 V/I 曲线及纵向老化/EOL 真值，积分吞吐量也不能直接作为独立验证的完整放电容量，因此当前任务不生成误差表。适用性审计见 `results/external/robobatt/eligibility.json`。', '']
         else:
-            lines += ['[RoboBATT](https://doi.org/10.5281/zenodo.21853137) contains neither complete charge curves nor independent capacity-test or EOL targets, so the current SOH/RUL tasks do not yield error tables for it. The downloaded release was verified; the eligibility audit is in `results/external/robobatt/eligibility.json`.', '']
+            lines += ['[RoboBATT](https://doi.org/10.5281/zenodo.21853137) supports amp-hour integration of observed discharge current to obtain interval throughput. It has no complete charging V/I curves or longitudinal aging/EOL targets, and interval throughput is not an independently verified full-discharge capacity; therefore, the current tasks have no error tables for this dataset. See `results/external/robobatt/eligibility.json` for the audit.', '']
     return '\n'.join(lines).rstrip() + '\n\n'
 
 

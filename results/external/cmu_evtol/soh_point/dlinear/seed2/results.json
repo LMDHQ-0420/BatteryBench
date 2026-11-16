@@ -1,14 +1,15 @@
 {
   "external_dataset": "cmu_evtol",
-  "source_domain": "li_ion",
+  "source_domain": "four_level",
   "task": "soh_point",
   "model": "dlinear",
   "seed": 2,
   "n_samples": 443,
   "n_batteries": 22,
   "soh_labels": "measured capacity tests",
-  "mae": 0.3420651214655581,
-  "mse": 0.11842071747968544,
-  "rmse": 0.34412311384108657,
-  "mape": 0.38388220466645173
+  "mae": 0.38024301964865315,
+  "mse": 0.14558033405303195,
+  "rmse": 0.3815499103040544,
+  "mape": 0.4281607984646925,
+  "checkpoint": "results/four_level/soh_point/dlinear/seed2/best.pt"
 }

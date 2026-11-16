@@ -1,91 +1,96 @@
 {
   "external_dataset": "cmu_evtol",
-  "source_domain": "li_ion",
+  "source_domain": "four_level",
   "task": "soh_traj",
   "model": "micn",
   "n_seeds": 5,
   "seeds": {
     "1": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_traj",
       "model": "micn",
       "seed": 1,
       "n_samples": 2200,
       "n_batteries": 22,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 0.027921541928864434,
-      "mse": 0.0012234599971027871,
-      "rmse": 0.03497799303994995,
-      "mape": 0.03177390494559263
+      "mae": 0.022467464974598176,
+      "mse": 0.0008896047884896612,
+      "rmse": 0.02982624328489361,
+      "mape": 0.02564459666199653,
+      "checkpoint": "results/four_level/soh_traj/micn/seed1/best.pt"
     },
     "2": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_traj",
       "model": "micn",
       "seed": 2,
       "n_samples": 2200,
       "n_batteries": 22,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 0.02516407683478816,
-      "mse": 0.0009685401645090531,
-      "rmse": 0.031121377933970937,
-      "mape": 0.02863038964895322
+      "mae": 0.018191565621762974,
+      "mse": 0.0005738426404749965,
+      "rmse": 0.02395501284647947,
+      "mape": 0.0204625371707299,
+      "checkpoint": "results/four_level/soh_traj/micn/seed2/best.pt"
     },
     "3": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_traj",
       "model": "micn",
       "seed": 3,
       "n_samples": 2200,
       "n_batteries": 22,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 0.03329734730771162,
-      "mse": 0.001715163316541604,
-      "rmse": 0.041414530258613386,
-      "mape": 0.03820611638487485
+      "mae": 0.02147314481422861,
+      "mse": 0.0008177738923452099,
+      "rmse": 0.028596746184578588,
+      "mape": 0.024512972481184357,
+      "checkpoint": "results/four_level/soh_traj/micn/seed3/best.pt"
     },
     "4": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_traj",
       "model": "micn",
       "seed": 4,
       "n_samples": 2200,
       "n_batteries": 22,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 0.0319251470306541,
-      "mse": 0.0017246160987493396,
-      "rmse": 0.04152849742946811,
-      "mape": 0.03685114913504097
+      "mae": 0.023269485217123947,
+      "mse": 0.0008700416926670433,
+      "rmse": 0.029496469155935314,
+      "mape": 0.026402177449679955,
+      "checkpoint": "results/four_level/soh_traj/micn/seed4/best.pt"
     },
     "5": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "soh_traj",
       "model": "micn",
       "seed": 5,
       "n_samples": 2200,
       "n_batteries": 22,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 0.02785030854482111,
-      "mse": 0.0012744344962654142,
-      "rmse": 0.035699222628306826,
-      "mape": 0.031875790426984144
+      "mae": 0.021644534099656033,
+      "mse": 0.0007753101642406136,
+      "rmse": 0.027844391971106382,
+      "mape": 0.024567561315920087,
+      "checkpoint": "results/four_level/soh_traj/micn/seed5/best.pt"
     }
   },
   "statistics": {
     "mean": {
-      "rmse": 0.03694832425806184,
-      "mae": 0.02923168432936788,
-      "mape": 0.03346747010828917
+      "rmse": 0.027943772688598673,
+      "mae": 0.021409238945473953,
+      "mape": 0.024317969015902163
     },
     "std": {
-      "rmse": 0.00400801062308452,
-      "mae": 0.002964943833342722,
-      "mape": 0.003541271151124909
+      "rmse": 0.0021119194045776946,
+      "mae": 0.001731659776495824,
+      "mape": 0.0020527319887058354
     }
   }
 }

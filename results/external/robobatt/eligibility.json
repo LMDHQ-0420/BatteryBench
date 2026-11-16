@@ -1,48 +1,57 @@
 {
   "source": "https://doi.org/10.5281/zenodo.21853137",
   "archive": "robobatt_full_release_v1.0.0.zip",
+  "amp_hour_integration": "possible for observed pack discharge throughput; 10 Hz rows are zero-order-held BMS reports",
   "eligible_for_current_soh_point_soh_traj_rul": false,
-  "reason": "No complete charge curves or independent capacity-test/EOL labels; reported BMS SOH is constant within each short recording.",
+  "reason": "No complete charging V/I histories or longitudinal aging/EOL labels. BMS SOC reaches zero while output current remains positive, so the observed discharge throughput is not an independently verified full-discharge capacity.",
   "conditions": [
     {
       "condition": "condition_a_repetitive_dual_arm",
       "pack": 0,
-      "rows": 162077,
+      "nominal_capacity_Ah": 17.0,
+      "observed_discharge_throughput_Ah": 15.622630714452498,
+      "soc_start_pct": 100.0,
+      "soc_end_pct": 0.0,
+      "output_current_at_first_zero_soc_A": 3.0,
       "reported_bms_soh_values": [
         92.0
-      ],
-      "nonzero_charge_runs": 2,
-      "longest_nonzero_charge_run_s": 51.7
+      ]
     },
     {
       "condition": "condition_a_repetitive_dual_arm",
       "pack": 1,
-      "rows": 162077,
+      "nominal_capacity_Ah": 17.0,
+      "observed_discharge_throughput_Ah": 15.490136271522776,
+      "soc_start_pct": 100.0,
+      "soc_end_pct": 0.0,
+      "output_current_at_first_zero_soc_A": 6.4,
       "reported_bms_soh_values": [
         93.0
-      ],
-      "nonzero_charge_runs": 2,
-      "longest_nonzero_charge_run_s": 55.2
+      ]
     },
     {
       "condition": "condition_b_multijoint_chassis",
       "pack": 0,
-      "rows": 156614,
+      "nominal_capacity_Ah": 17.0,
+      "observed_discharge_throughput_Ah": 15.533325168928053,
+      "soc_start_pct": 100.0,
+      "soc_end_pct": 0.0,
+      "output_current_at_first_zero_soc_A": 5.8,
       "reported_bms_soh_values": [
         94.0
-      ],
-      "nonzero_charge_runs": 1,
-      "longest_nonzero_charge_run_s": 10.5
+      ]
     },
     {
       "condition": "condition_b_multijoint_chassis",
       "pack": 1,
-      "rows": 156614,
+      "nominal_capacity_Ah": 17.0,
+      "observed_discharge_throughput_Ah": 15.625836283207665,
+      "soc_start_pct": 100.0,
+      "soc_end_pct": 0.0,
+      "output_current_at_first_zero_soc_A": 3.60000014,
       "reported_bms_soh_values": [
         94.0
-      ],
-      "nonzero_charge_runs": 1,
-      "longest_nonzero_charge_run_s": 10.5
+      ]
     }
   ]
 }

@@ -1,96 +1,101 @@
 {
   "external_dataset": "cmu_evtol",
-  "source_domain": "li_ion",
+  "source_domain": "four_level",
   "task": "rul",
   "model": "itransformer",
   "n_seeds": 5,
   "seeds": {
     "1": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "rul",
       "model": "itransformer",
       "seed": 1,
       "n_samples": 600,
       "n_batteries": 6,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 262.9378084309896,
-      "mse": 116789.27108059726,
-      "rmse": 341.74445288928575,
-      "mape": 0.20730421481624875,
-      "acc15": 0.465
+      "mae": 262.96990921020506,
+      "mse": 106248.2155502934,
+      "rmse": 325.95738302774095,
+      "mape": 0.19893337017391366,
+      "acc15": 0.4033333333333333,
+      "checkpoint": "results/four_level/rul/itransformer/seed1/best.pt"
     },
     "2": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "rul",
       "model": "itransformer",
       "seed": 2,
       "n_samples": 600,
       "n_batteries": 6,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 235.3295962524414,
-      "mse": 93968.0302990814,
-      "rmse": 306.54205306789703,
-      "mape": 0.1969326504994955,
-      "acc15": 0.515
+      "mae": 281.3913018798828,
+      "mse": 110372.86668634253,
+      "rmse": 332.22412116874136,
+      "mape": 0.21150452442776385,
+      "acc15": 0.32666666666666666,
+      "checkpoint": "results/four_level/rul/itransformer/seed2/best.pt"
     },
     "3": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "rul",
       "model": "itransformer",
       "seed": 3,
       "n_samples": 600,
       "n_batteries": 6,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 252.0552293395996,
-      "mse": 95520.24967354102,
-      "rmse": 309.06350427305557,
-      "mape": 0.19588299091278705,
-      "acc15": 0.43333333333333335
+      "mae": 215.3495778910319,
+      "mse": 70134.7503225497,
+      "rmse": 264.82966284491187,
+      "mape": 0.17011046809939814,
+      "acc15": 0.5466666666666666,
+      "checkpoint": "results/four_level/rul/itransformer/seed3/best.pt"
     },
     "4": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "rul",
       "model": "itransformer",
       "seed": 4,
       "n_samples": 600,
       "n_batteries": 6,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 361.15124562581383,
-      "mse": 170453.20945405905,
-      "rmse": 412.85979394227655,
-      "mape": 0.27668534695176866,
-      "acc15": 0.23666666666666666
+      "mae": 191.78510264078776,
+      "mse": 53011.916327970706,
+      "rmse": 230.24316782039529,
+      "mape": 0.1523494836527296,
+      "acc15": 0.575,
+      "checkpoint": "results/four_level/rul/itransformer/seed4/best.pt"
     },
     "5": {
       "external_dataset": "cmu_evtol",
-      "source_domain": "li_ion",
+      "source_domain": "four_level",
       "task": "rul",
       "model": "itransformer",
       "seed": 5,
       "n_samples": 600,
       "n_batteries": 6,
       "soh_labels": "interpolated between measured capacity tests",
-      "mae": 343.4190358479818,
-      "mse": 175243.10851227274,
-      "rmse": 418.62048267168285,
-      "mape": 0.2706430405636128,
-      "acc15": 0.3233333333333333
+      "mae": 236.93074600219725,
+      "mse": 85491.21537222344,
+      "rmse": 292.38880856185904,
+      "mape": 0.1854642416608508,
+      "acc15": 0.45666666666666667,
+      "checkpoint": "results/four_level/rul/itransformer/seed5/best.pt"
     }
   },
   "statistics": {
     "mean": {
-      "rmse": 357.76605736883954,
-      "mae": 290.9785830993652,
-      "mape": 0.22948964874878258
+      "rmse": 289.1286286847297,
+      "mae": 237.68532752482096,
+      "mape": 0.18367241760293124
     },
     "std": {
-      "rmse": 48.97164484338361,
-      "mae": 51.131841155057785,
-      "mape": 0.03633894509040368
+      "rmse": 38.16318811058193,
+      "mae": 32.11170507684884,
+      "mape": 0.02086042253993089
     }
   }
 }

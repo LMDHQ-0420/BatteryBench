@@ -1,9 +1,10 @@
-"""Evaluate pretrained Li-ion checkpoints on the held-out CMU eVTOL scenario."""
+"""Evaluate pretrained Four-Level checkpoints on the held-out CMU eVTOL scenario."""
 
 from __future__ import annotations
 
 import argparse
 import bisect
+import fnmatch
 import gc
 import json
 import os
@@ -24,7 +25,6 @@ from scripts.evaluate import _eval_dl, _load_model
 from src.config import load_config
 from src.data.cycle_dataset import RULDataset, SOHPointDataset, SOHTrajDataset
 from src.models.registry import ALL_MODELS, get_spec
-from src.splits import _partition
 from src.utils import (build_charge_curve_tensor, compute_eol, compute_soh_series,
                        get_charge_curve, load_pkl, scan_pkl_dir)
 
@@ -38,7 +38,9 @@ def batlinet_reference(task: str, cfg: dict, n_ref: int = 64):
     data = cfg['data']
     early = data['early_cycle']
     threshold = data['eol_threshold']
-    files = [path for directory in data['pkl_dirs'] for path in scan_pkl_dir(directory)]
+    files = [path for directory in data['train_dirs'] for path in scan_pkl_dir(directory)
+             if not any(fnmatch.fnmatch(path.name, pattern)
+                        for pattern in data['exclude_pattern'])]
     batteries = []
     channels = 2 if task == 'soh_point' else 3
     group = 'soh_point' if task == 'soh_point' else 'history'
@@ -56,6 +58,7 @@ def batlinet_reference(task: str, cfg: dict, n_ref: int = 64):
             with np.load(cache, allow_pickle=True) as metadata:
                 valid = int(metadata['valid_cycles'])
                 eol = metadata['eol'].item()
+                material = str(metadata['cathode_material'].item())
         else:
             try:
                 cell = load_pkl(str(path))
@@ -79,15 +82,23 @@ def batlinet_reference(task: str, cfg: dict, n_ref: int = 64):
             eol = cell.get('eol_cycle')
             if eol is None:
                 eol = compute_eol(soh, threshold=threshold, fallback_total=False)
+            material = str(cell.get('cathode_material', 'unknown'))
         if not valid or task == 'rul' and (eol is None or eol <= early):
             continue
         upper = valid if task == 'soh_point' else min(early, valid, valid if eol is None else eol - 1)
-        batteries.append((path, upper))
+        batteries.append((path, upper, material))
     print(f'BatLiNet reference index: {len(batteries)} cells', flush=True)
 
-    train_indices = _partition(range(len(batteries)), data.get('val_ratio', 0.1),
-                               data.get('test_ratio', 0.2),
-                               random.Random(data['split_seed']))['train']
+    groups = {}
+    for index, (_, _, material) in enumerate(batteries):
+        groups.setdefault(material, []).append(index)
+    rng = random.Random(data['split_seed'])
+    train_indices = []
+    for material in sorted(groups):
+        group = groups[material]
+        rng.shuffle(group)
+        n_val = max(1, round(len(group) * data['val_ratio'])) if len(group) > 1 else 0
+        train_indices.extend(group[n_val:])
     starts = [0]
     for index in train_indices:
         starts.append(starts[-1] + max(0, batteries[index][1] - data['seq_len'] + 1))
@@ -157,10 +168,19 @@ def write_summary(model_dir: Path, task: str, model: str, seeds: list[int]) -> N
                           for key in keys}
                   for kind, function in [('mean', np.mean), ('std', np.std)]}
     (model_dir / 'summary.json').write_text(json.dumps({
-        'external_dataset': 'cmu_evtol', 'source_domain': 'li_ion',
+        'external_dataset': 'cmu_evtol', 'source_domain': 'four_level',
         'task': task, 'model': model, 'n_seeds': len(records),
         'seeds': records, 'statistics': statistics,
     }, indent=2) + '\n')
+
+
+def complete_result(path: Path, checkpoint: Path, n_samples: int) -> bool:
+    if not path.exists():
+        return False
+    result = json.loads(path.read_text())
+    return (result.get('source_domain') == 'four_level'
+            and result.get('checkpoint') == str(checkpoint.relative_to(ROOT))
+            and result.get('n_samples') == n_samples)
 
 
 def main() -> None:
@@ -171,23 +191,28 @@ def main() -> None:
     parser.add_argument('--gpu', type=int)
     parser.add_argument('--exclude-batlinet', action='store_true')
     args = parser.parse_args()
+    torch.set_num_threads(2)
     models = args.models or sorted(ALL_MODELS[args.task] - {'batlinet'}) + ['batlinet']
     if args.exclude_batlinet:
         models = [model for model in models if model != 'batlinet']
     if not set(models) <= ALL_MODELS[args.task]:
         raise ValueError(f'Unknown models: {set(models) - ALL_MODELS[args.task]}')
-    cfg = load_config('configs/default.yaml', 'configs/domains/li_ion.yaml')
+    cfg = load_config('configs/default.yaml', 'configs/domains/four_level.yaml')
     cfg['data']['task'] = args.task
     dataset = dataset_for_task(args.task, cfg)
     print(f'{args.task}: {len(dataset)} samples from {dataset.n_batteries} cells', flush=True)
     device = f'cuda:{args.gpu}' if args.gpu is not None and torch.cuda.is_available() else 'cpu'
     reference = None
     for model_name in models:
+        spec = get_spec(model_name, args.task)
         model_dir = RESULTS / args.task / model_name
-        if all((model_dir / f'seed{seed}' / 'results.json').exists() for seed in args.seeds):
+        def checkpoint_for(seed: int) -> Path:
+            extension = 'best.pkl' if spec.build_fn is None else 'best.pt'
+            return ROOT / 'results/four_level' / args.task / model_name / f'seed{seed}' / extension
+        if all(complete_result(model_dir / f'seed{seed}' / 'results.json',
+                               checkpoint_for(seed), len(dataset)) for seed in args.seeds):
             write_summary(model_dir, args.task, model_name, args.seeds)
             continue
-        spec = get_spec(model_name, args.task)
         if model_name == 'batlinet' and reference is None:
             reference = batlinet_reference(args.task, cfg)
         batch_size = cfg['train'].get('soh_point_batch_size' if args.task == 'soh_point'
@@ -195,13 +220,12 @@ def main() -> None:
         if spec.batch_size_cap:
             batch_size = min(batch_size, spec.batch_size_cap)
         for seed in args.seeds:
-            source = ROOT / 'results/li_ion' / args.task / model_name / f'seed{seed}'
-            checkpoint = source / ('best.pkl' if spec.build_fn is None else 'best.pt')
+            checkpoint = checkpoint_for(seed)
             if not checkpoint.is_file():
                 raise FileNotFoundError(checkpoint)
             target = model_dir / f'seed{seed}'
             target.mkdir(parents=True, exist_ok=True)
-            if (target / 'results.json').exists():
+            if complete_result(target / 'results.json', checkpoint, len(dataset)):
                 continue
             if spec.build_fn is None:
                 evaluate = import_module(f'src.train.{args.task}.train_severson').evaluate
@@ -217,7 +241,8 @@ def main() -> None:
                 if device.startswith('cuda'):
                     torch.cuda.empty_cache()
             result = {
-                'external_dataset': 'cmu_evtol', 'source_domain': 'li_ion',
+                'external_dataset': 'cmu_evtol', 'source_domain': 'four_level',
+                'checkpoint': str(checkpoint.relative_to(ROOT)),
                 'task': args.task, 'model': model_name, 'seed': seed,
                 'n_samples': len(dataset), 'n_batteries': dataset.n_batteries,
                 'soh_labels': 'measured capacity tests' if args.task == 'soh_point'

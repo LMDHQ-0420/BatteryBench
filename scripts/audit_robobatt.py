@@ -1,4 +1,4 @@
-"""Audit whether RoboBATT provides complete charge cycles and capacity labels."""
+"""Audit RoboBATT current integration and suitability for BatteryBench tasks."""
 
 from __future__ import annotations
 
@@ -16,13 +16,6 @@ OUTPUT = ROOT / 'results/external/robobatt/eligibility.json'
 CONDITIONS = ('condition_a_repetitive_dual_arm', 'condition_b_multijoint_chassis')
 
 
-def charge_runs(current: pd.Series) -> tuple[int, float]:
-    positive = (pd.to_numeric(current, errors='coerce').fillna(0).to_numpy() > 0)
-    changes = np.diff(np.r_[False, positive, False].astype(np.int8))
-    lengths = np.flatnonzero(changes == -1) - np.flatnonzero(changes == 1)
-    return len(lengths), float(max(lengths, default=0) / 10)
-
-
 def main() -> None:
     records = []
     with ZipFile(ARCHIVE) as archive:
@@ -32,23 +25,29 @@ def main() -> None:
                 frame = pd.read_csv(decoded)
             for pack in (0, 1):
                 prefix = f'pack{pack}.battery_bms_'
-                reported_soh = pd.to_numeric(frame[prefix + 'soh'], errors='coerce')
-                runs, longest = charge_runs(frame[prefix + 'charge_current'])
+                current = pd.to_numeric(frame[prefix + 'output_current'], errors='coerce')
+                soc = pd.to_numeric(frame[prefix + 'soc'], errors='coerce')
+                soh = pd.to_numeric(frame[prefix + 'soh'], errors='coerce')
+                first_zero = np.flatnonzero(soc.to_numpy() == 0)
                 records.append({
                     'condition': condition,
                     'pack': pack,
-                    'rows': len(frame),
-                    'reported_bms_soh_values': sorted(reported_soh.dropna().unique().tolist()),
-                    'nonzero_charge_runs': runs,
-                    'longest_nonzero_charge_run_s': longest,
+                    'nominal_capacity_Ah': 17.0,
+                    'observed_discharge_throughput_Ah': float(current.fillna(0).clip(lower=0).sum() / 36000),
+                    'soc_start_pct': float(soc.dropna().iloc[0]),
+                    'soc_end_pct': float(soc.dropna().iloc[-1]),
+                    'output_current_at_first_zero_soc_A': float(current.iloc[first_zero[0]]) if len(first_zero) else None,
+                    'reported_bms_soh_values': sorted(soh.dropna().unique().tolist()),
                 })
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps({
         'source': 'https://doi.org/10.5281/zenodo.21853137',
         'archive': ARCHIVE.name,
+        'amp_hour_integration': 'possible for observed pack discharge throughput; 10 Hz rows are zero-order-held BMS reports',
         'eligible_for_current_soh_point_soh_traj_rul': False,
-        'reason': 'No complete charge curves or independent capacity-test/EOL labels; '
-                  'reported BMS SOH is constant within each short recording.',
+        'reason': 'No complete charging V/I histories or longitudinal aging/EOL labels. '
+                  'BMS SOC reaches zero while output current remains positive, so the observed '
+                  'discharge throughput is not an independently verified full-discharge capacity.',
         'conditions': records,
     }, indent=2) + '\n')
     print(OUTPUT)
