@@ -220,10 +220,6 @@ def results_section(summary: dict, chinese: bool) -> str:
         for task in TASKS:
             lines += [f"#### {TASK_NAMES[task][1 if chinese else 0]}", '',
                       standard_table(summary['external_cmu_evtol'][task], models), '']
-        if chinese:
-            lines += ['[RoboBATT](https://doi.org/10.5281/zenodo.21853137) 的放电电流可以按时间积分，得到观测区间的安时吞吐量；数据不含完整充电 V/I 曲线及纵向老化/EOL 真值，积分吞吐量也不能直接作为独立验证的完整放电容量，因此当前任务不生成误差表。适用性审计见 `results/external/robobatt/eligibility.json`。', '']
-        else:
-            lines += ['[RoboBATT](https://doi.org/10.5281/zenodo.21853137) supports amp-hour integration of observed discharge current to obtain interval throughput. It has no complete charging V/I curves or longitudinal aging/EOL targets, and interval throughput is not an independently verified full-discharge capacity; therefore, the current tasks have no error tables for this dataset. See `results/external/robobatt/eligibility.json` for the audit.', '']
     return '\n'.join(lines).rstrip() + '\n\n'
 
 

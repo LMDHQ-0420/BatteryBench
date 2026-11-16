@@ -1318,8 +1318,6 @@ Existing Four-Level checkpoints are evaluated without retraining on 22 cells fro
 | BatLiNet | 205.5410 ± 8.6271 | 173.6297 ± 9.4647 | **13.63 ± 0.88%** |
 | Severson | **203.2524 ± 0.0000** | **166.7213 ± 0.0000** | 13.95 ± 0.00% |
 
-[RoboBATT](https://doi.org/10.5281/zenodo.21853137) supports amp-hour integration of observed discharge current to obtain interval throughput. It has no complete charging V/I curves or longitudinal aging/EOL targets, and interval throughput is not an independently verified full-discharge capacity; therefore, the current tasks have no error tables for this dataset. See `results/external/robobatt/eligibility.json` for the audit.
-
 ## Installation
 
     conda create -n BatteryBench python=3.11

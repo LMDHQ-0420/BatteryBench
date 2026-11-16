@@ -4,7 +4,6 @@ set -euo pipefail
 PYTHON_BIN="${PYTHON_BIN:-python}"
 "$PYTHON_BIN" scripts/download_external_datasets.py
 "$PYTHON_BIN" src/preprocess/preprocess_CMU_EVTOL.py
-"$PYTHON_BIN" scripts/audit_robobatt.py
 
 "$PYTHON_BIN" scripts/evaluate_cmu_evtol.py --task soh_point --gpu 1 --exclude-batlinet &
 point_pid=$!

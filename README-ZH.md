@@ -1318,8 +1318,6 @@ Four-Level 表使用两行表头：第一行是泛化层级，第二行依次为
 | BatLiNet | 205.5410 ± 8.6271 | 173.6297 ± 9.4647 | **13.63 ± 0.88%** |
 | Severson | **203.2524 ± 0.0000** | **166.7213 ± 0.0000** | 13.95 ± 0.00% |
 
-[RoboBATT](https://doi.org/10.5281/zenodo.21853137) 的放电电流可以按时间积分，得到观测区间的安时吞吐量；数据不含完整充电 V/I 曲线及纵向老化/EOL 真值，积分吞吐量也不能直接作为独立验证的完整放电容量，因此当前任务不生成误差表。适用性审计见 `results/external/robobatt/eligibility.json`。
-
 ## 安装
 
     conda create -n BatteryBench python=3.11
