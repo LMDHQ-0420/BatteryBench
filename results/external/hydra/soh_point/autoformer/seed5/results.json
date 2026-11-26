@@ -1,0 +1,15 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "checkpoint": "results/four_level/soh_point/autoformer/seed5/best.pt",
+  "task": "soh_point",
+  "model": "autoformer",
+  "seed": 5,
+  "n_samples": 174,
+  "n_batteries": 32,
+  "soh_labels": "measured capacity tests",
+  "mae": 0.35231838281127226,
+  "mse": 0.12620282171749345,
+  "rmse": 0.3552503648379456,
+  "mape": 0.37531430864548
+}

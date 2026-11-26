@@ -1,0 +1,15 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "checkpoint": "results/four_level/soh_traj/autoformer/seed4/best.pt",
+  "task": "soh_traj",
+  "model": "autoformer",
+  "seed": 4,
+  "n_samples": 2815,
+  "n_batteries": 30,
+  "soh_labels": "interpolated between measured capacity tests",
+  "mae": 0.08370190461349049,
+  "mse": 0.008888520192964834,
+  "rmse": 0.09427894883251953,
+  "mape": 0.0876080615140926
+}

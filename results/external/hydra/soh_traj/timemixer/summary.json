@@ -1,0 +1,96 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "task": "soh_traj",
+  "model": "timemixer",
+  "n_seeds": 5,
+  "seeds": {
+    "1": {
+      "external_dataset": "hydra",
+      "source_domain": "four_level",
+      "checkpoint": "results/four_level/soh_traj/timemixer/seed1/best.pt",
+      "task": "soh_traj",
+      "model": "timemixer",
+      "seed": 1,
+      "n_samples": 2815,
+      "n_batteries": 30,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 0.09129027856376389,
+      "mse": 0.009778420605485292,
+      "rmse": 0.09888589689882624,
+      "mape": 0.09552437575247269
+    },
+    "2": {
+      "external_dataset": "hydra",
+      "source_domain": "four_level",
+      "checkpoint": "results/four_level/soh_traj/timemixer/seed2/best.pt",
+      "task": "soh_traj",
+      "model": "timemixer",
+      "seed": 2,
+      "n_samples": 2815,
+      "n_batteries": 30,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 0.09121030900783972,
+      "mse": 0.01023980362599711,
+      "rmse": 0.1011919148252325,
+      "mape": 0.09582178480534063
+    },
+    "3": {
+      "external_dataset": "hydra",
+      "source_domain": "four_level",
+      "checkpoint": "results/four_level/soh_traj/timemixer/seed3/best.pt",
+      "task": "soh_traj",
+      "model": "timemixer",
+      "seed": 3,
+      "n_samples": 2815,
+      "n_batteries": 30,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 0.09743807351665981,
+      "mse": 0.011426755764465725,
+      "rmse": 0.10689600443639474,
+      "mape": 0.10210592147498665
+    },
+    "4": {
+      "external_dataset": "hydra",
+      "source_domain": "four_level",
+      "checkpoint": "results/four_level/soh_traj/timemixer/seed4/best.pt",
+      "task": "soh_traj",
+      "model": "timemixer",
+      "seed": 4,
+      "n_samples": 2815,
+      "n_batteries": 30,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 0.09941098392000722,
+      "mse": 0.011680916820351902,
+      "rmse": 0.1080782902360687,
+      "mape": 0.10416572890590217
+    },
+    "5": {
+      "external_dataset": "hydra",
+      "source_domain": "four_level",
+      "checkpoint": "results/four_level/soh_traj/timemixer/seed5/best.pt",
+      "task": "soh_traj",
+      "model": "timemixer",
+      "seed": 5,
+      "n_samples": 2815,
+      "n_batteries": 30,
+      "soh_labels": "interpolated between measured capacity tests",
+      "mae": 0.1081198608482164,
+      "mse": 0.012959432746733342,
+      "rmse": 0.11383950433278134,
+      "mape": 0.11322048679017138
+    }
+  },
+  "statistics": {
+    "mean": {
+      "rmse": 0.10577832214586072,
+      "mae": 0.0974939011712974,
+      "mape": 0.10216765954577471
+    },
+    "std": {
+      "rmse": 0.005292681419959926,
+      "mae": 0.006237913208458408,
+      "mape": 0.006489444176990363
+    }
+  }
+}

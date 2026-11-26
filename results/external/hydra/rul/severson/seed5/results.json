@@ -1,0 +1,16 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "checkpoint": "results/four_level/rul/severson/seed5/best.pkl",
+  "task": "rul",
+  "model": "severson",
+  "seed": 5,
+  "n_samples": 100,
+  "n_batteries": 1,
+  "soh_labels": "first measured capacity test below 80% SOH",
+  "mae": 10954.304908537282,
+  "mse": 119996867.28337574,
+  "rmse": 10954.308160873317,
+  "mape": 0.941900680011804,
+  "acc15": 0.0
+}

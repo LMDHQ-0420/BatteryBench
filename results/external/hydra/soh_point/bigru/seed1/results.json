@@ -1,0 +1,15 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "checkpoint": "results/four_level/soh_point/bigru/seed1/best.pt",
+  "task": "soh_point",
+  "model": "bigru",
+  "seed": 1,
+  "n_samples": 174,
+  "n_batteries": 32,
+  "soh_labels": "measured capacity tests",
+  "mae": 0.34218239082002094,
+  "mse": 0.13401709800578798,
+  "rmse": 0.3660834577057368,
+  "mape": 0.3628085425592348
+}

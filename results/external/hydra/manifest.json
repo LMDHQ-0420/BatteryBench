@@ -1,0 +1,534 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.13318553",
+  "capacity_method": "amp-hour integration of the complete SOH check-up discharge at the dominant per-cell test current",
+  "soh_method": "reference capacity divided by 3.5 Ah; linear interpolation between tests",
+  "eol_method": "first measured check-up below 80% SOH",
+  "cells": [
+    {
+      "cell_id": "18650-LG-3500-MJ1-010",
+      "n_cycles": 11630,
+      "n_capacity_tests": 11,
+      "first_capacity_ah": 3.3658160194444444,
+      "last_capacity_ah": 2.725994350000001,
+      "reference_discharge_current_a": 0.7,
+      "reference_cycle_indices": [
+        0,
+        370,
+        1621,
+        2872,
+        4123,
+        5374,
+        6625,
+        7876,
+        9127,
+        10378,
+        11629
+      ],
+      "first_observed_below_80_cycle": 11630
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-011",
+      "n_cycles": 7506,
+      "n_capacity_tests": 8,
+      "first_capacity_ah": 3.3865271111111106,
+      "last_capacity_ah": 3.109036944444444,
+      "reference_discharge_current_a": 0.7,
+      "reference_cycle_indices": [
+        0,
+        1249,
+        1250,
+        2501,
+        3752,
+        5003,
+        6254,
+        7505
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-012",
+      "n_cycles": 1,
+      "n_capacity_tests": 1,
+      "first_capacity_ah": 3.3422442888888884,
+      "last_capacity_ah": 3.3422442888888884,
+      "reference_discharge_current_a": 0.7,
+      "reference_cycle_indices": [
+        0
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-020",
+      "n_cycles": 11669,
+      "n_capacity_tests": 11,
+      "first_capacity_ah": 3.441654727777777,
+      "last_capacity_ah": 3.046969333333333,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        1251,
+        2502,
+        3753,
+        5004,
+        6255,
+        7506,
+        8757,
+        10008,
+        11259,
+        11668
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-021",
+      "n_cycles": 12001,
+      "n_capacity_tests": 7,
+      "first_capacity_ah": 3.441887633333332,
+      "last_capacity_ah": 2.9096620944444433,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        2501,
+        5002,
+        7503,
+        10004,
+        11841,
+        12000
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-022",
+      "n_cycles": 876,
+      "n_capacity_tests": 3,
+      "first_capacity_ah": 3.441869113888888,
+      "last_capacity_ah": 3.140189922222221,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        715,
+        875
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-023",
+      "n_cycles": 20009,
+      "n_capacity_tests": 9,
+      "first_capacity_ah": 3.4380819777777774,
+      "last_capacity_ah": 3.1200064527777767,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        2501,
+        5002,
+        7503,
+        10004,
+        12505,
+        15006,
+        17507,
+        20008
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-024",
+      "n_cycles": 17508,
+      "n_capacity_tests": 8,
+      "first_capacity_ah": 3.4302067861111114,
+      "last_capacity_ah": 3.1999144000000004,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        2501,
+        5002,
+        7503,
+        10004,
+        12505,
+        15006,
+        17507
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-025",
+      "n_cycles": 12506,
+      "n_capacity_tests": 6,
+      "first_capacity_ah": 3.443201841666668,
+      "last_capacity_ah": 3.176547875,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        2501,
+        5002,
+        7503,
+        10004,
+        12505
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-026",
+      "n_cycles": 15007,
+      "n_capacity_tests": 7,
+      "first_capacity_ah": 3.433472177777778,
+      "last_capacity_ah": 3.1045765333333333,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        2501,
+        5002,
+        7503,
+        10004,
+        12505,
+        15006
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-027",
+      "n_cycles": 1,
+      "n_capacity_tests": 1,
+      "first_capacity_ah": 3.435204488888887,
+      "last_capacity_ah": 3.435204488888887,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-028",
+      "n_cycles": 12506,
+      "n_capacity_tests": 6,
+      "first_capacity_ah": 3.435565619444443,
+      "last_capacity_ah": 3.272703366666665,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        2501,
+        5002,
+        7503,
+        10004,
+        12505
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-029",
+      "n_cycles": 22510,
+      "n_capacity_tests": 10,
+      "first_capacity_ah": 3.4244436916666685,
+      "last_capacity_ah": 3.183465166666667,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        2501,
+        5002,
+        7503,
+        10004,
+        12505,
+        15006,
+        17507,
+        20008,
+        22509
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-030",
+      "n_cycles": 1252,
+      "n_capacity_tests": 2,
+      "first_capacity_ah": 3.4329821527777766,
+      "last_capacity_ah": 3.3845606444444427,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        1251
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-032",
+      "n_cycles": 1129,
+      "n_capacity_tests": 3,
+      "first_capacity_ah": 3.4368504972222227,
+      "last_capacity_ah": 3.1911111111111117,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        770,
+        1128
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-087",
+      "n_cycles": 1134,
+      "n_capacity_tests": 3,
+      "first_capacity_ah": 3.47458388888889,
+      "last_capacity_ah": 3.1906264527777775,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        770,
+        1133
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-088",
+      "n_cycles": 1366,
+      "n_capacity_tests": 3,
+      "first_capacity_ah": 3.4981519861111097,
+      "last_capacity_ah": 3.194632044444443,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        910,
+        1365
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-126",
+      "n_cycles": 7008,
+      "n_capacity_tests": 8,
+      "first_capacity_ah": 3.5008669222222215,
+      "last_capacity_ah": 3.112166666666667,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        1001,
+        2002,
+        3003,
+        4004,
+        5005,
+        6006,
+        7007
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-127",
+      "n_cycles": 7008,
+      "n_capacity_tests": 8,
+      "first_capacity_ah": 3.515946691666665,
+      "last_capacity_ah": 2.9736858638888872,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        1001,
+        2002,
+        3003,
+        4004,
+        5005,
+        6006,
+        7007
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-128",
+      "n_cycles": 361,
+      "n_capacity_tests": 2,
+      "first_capacity_ah": 3.511342263888889,
+      "last_capacity_ah": 3.0248566,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        360
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-129",
+      "n_cycles": 5566,
+      "n_capacity_tests": 6,
+      "first_capacity_ah": 3.5074779111111103,
+      "last_capacity_ah": 3.23406636111111,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        1113,
+        2226,
+        3339,
+        4452,
+        5565
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-130",
+      "n_cycles": 15007,
+      "n_capacity_tests": 7,
+      "first_capacity_ah": 3.500472169444445,
+      "last_capacity_ah": 3.260636063888889,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        2501,
+        5002,
+        7503,
+        10004,
+        12505,
+        15006
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-131",
+      "n_cycles": 1025,
+      "n_capacity_tests": 3,
+      "first_capacity_ah": 3.5060496722222223,
+      "last_capacity_ah": 3.1643076083333335,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        627,
+        1024
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-132",
+      "n_cycles": 1342,
+      "n_capacity_tests": 3,
+      "first_capacity_ah": 3.5040647499999986,
+      "last_capacity_ah": 2.9064866083333323,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        835,
+        1341
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-133",
+      "n_cycles": 2290,
+      "n_capacity_tests": 4,
+      "first_capacity_ah": 3.4988735583333335,
+      "last_capacity_ah": 2.877202255555555,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        1113,
+        2226,
+        2289
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-134",
+      "n_cycles": 2836,
+      "n_capacity_tests": 5,
+      "first_capacity_ah": 3.5151722277777773,
+      "last_capacity_ah": 3.127246386111111,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        835,
+        1670,
+        2505,
+        2835
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-135",
+      "n_cycles": 3,
+      "n_capacity_tests": 2,
+      "first_capacity_ah": 3.5187195666666655,
+      "last_capacity_ah": 3.5075918833333315,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        2
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-136",
+      "n_cycles": 7504,
+      "n_capacity_tests": 4,
+      "first_capacity_ah": 3.5122158138888873,
+      "last_capacity_ah": 3.336083574999998,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        2501,
+        5002,
+        7503
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-137",
+      "n_cycles": 3341,
+      "n_capacity_tests": 5,
+      "first_capacity_ah": 3.5064377000000007,
+      "last_capacity_ah": 3.085061591666667,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        835,
+        1670,
+        2505,
+        3340
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-138",
+      "n_cycles": 7008,
+      "n_capacity_tests": 8,
+      "first_capacity_ah": 3.516088313888887,
+      "last_capacity_ah": 3.0434817277777784,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        1001,
+        2002,
+        3003,
+        4004,
+        5005,
+        6006,
+        7007
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-139",
+      "n_cycles": 6063,
+      "n_capacity_tests": 8,
+      "first_capacity_ah": 3.5129429083333337,
+      "last_capacity_ah": 2.802322377777778,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        1001,
+        2002,
+        3003,
+        4004,
+        5005,
+        6006,
+        6062
+      ],
+      "first_observed_below_80_cycle": null
+    },
+    {
+      "cell_id": "18650-LG-3500-MJ1-140",
+      "n_cycles": 12,
+      "n_capacity_tests": 2,
+      "first_capacity_ah": 3.5062758916666654,
+      "last_capacity_ah": 3.4744270555555543,
+      "reference_discharge_current_a": 0.1,
+      "reference_cycle_indices": [
+        0,
+        11
+      ],
+      "first_observed_below_80_cycle": null
+    }
+  ]
+}

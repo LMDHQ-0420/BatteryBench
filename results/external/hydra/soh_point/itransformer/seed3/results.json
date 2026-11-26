@@ -1,0 +1,15 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "checkpoint": "results/four_level/soh_point/itransformer/seed3/best.pt",
+  "task": "soh_point",
+  "model": "itransformer",
+  "seed": 3,
+  "n_samples": 174,
+  "n_batteries": 32,
+  "soh_labels": "measured capacity tests",
+  "mae": 0.45613163606873874,
+  "mse": 0.2324596099298363,
+  "rmse": 0.4821406536788163,
+  "mape": 0.4854162920312267
+}

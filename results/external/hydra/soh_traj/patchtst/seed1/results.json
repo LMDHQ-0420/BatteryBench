@@ -1,0 +1,15 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "checkpoint": "results/four_level/soh_traj/patchtst/seed1/best.pt",
+  "task": "soh_traj",
+  "model": "patchtst",
+  "seed": 1,
+  "n_samples": 2815,
+  "n_batteries": 30,
+  "soh_labels": "interpolated between measured capacity tests",
+  "mae": 0.1072820705960447,
+  "mse": 0.013388297266670377,
+  "rmse": 0.11570780987759804,
+  "mape": 0.1118190132599721
+}

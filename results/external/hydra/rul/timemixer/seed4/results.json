@@ -1,0 +1,16 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "checkpoint": "results/four_level/rul/timemixer/seed4/best.pt",
+  "task": "rul",
+  "model": "timemixer",
+  "seed": 4,
+  "n_samples": 100,
+  "n_batteries": 1,
+  "soh_labels": "first measured capacity test below 80% SOH",
+  "mae": 10272.675883483887,
+  "mse": 105664282.85244818,
+  "rmse": 10279.31334537712,
+  "mape": 0.8832911335755704,
+  "acc15": 0.0
+}

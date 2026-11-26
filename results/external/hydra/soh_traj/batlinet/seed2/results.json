@@ -1,0 +1,15 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "checkpoint": "results/four_level/soh_traj/batlinet/seed2/best.pt",
+  "task": "soh_traj",
+  "model": "batlinet",
+  "seed": 2,
+  "n_samples": 2815,
+  "n_batteries": 30,
+  "soh_labels": "interpolated between measured capacity tests",
+  "mae": 0.13491396417097046,
+  "mse": 0.019832294582404788,
+  "rmse": 0.14082717984254597,
+  "mape": 0.14138668098635057
+}

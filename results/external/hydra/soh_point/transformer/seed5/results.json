@@ -1,0 +1,15 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "checkpoint": "results/four_level/soh_point/transformer/seed5/best.pt",
+  "task": "soh_point",
+  "model": "transformer",
+  "seed": 5,
+  "n_samples": 174,
+  "n_batteries": 32,
+  "soh_labels": "measured capacity tests",
+  "mae": 0.26951963137621165,
+  "mse": 0.10826770057472589,
+  "rmse": 0.3290405758789118,
+  "mape": 0.28538961103409904
+}

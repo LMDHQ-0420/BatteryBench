@@ -1,0 +1,16 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "checkpoint": "results/four_level/rul/autoformer/seed1/best.pt",
+  "task": "rul",
+  "model": "autoformer",
+  "seed": 1,
+  "n_samples": 100,
+  "n_batteries": 1,
+  "soh_labels": "first measured capacity test below 80% SOH",
+  "mae": 9558.948413085938,
+  "mse": 91495667.83189929,
+  "rmse": 9565.336786119937,
+  "mape": 0.8219216176342163,
+  "acc15": 0.0
+}

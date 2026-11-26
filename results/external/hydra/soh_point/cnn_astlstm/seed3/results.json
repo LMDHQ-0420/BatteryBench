@@ -1,0 +1,15 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "checkpoint": "results/four_level/soh_point/cnn_astlstm/seed3/best.pt",
+  "task": "soh_point",
+  "model": "cnn_astlstm",
+  "seed": 3,
+  "n_samples": 174,
+  "n_batteries": 32,
+  "soh_labels": "measured capacity tests",
+  "mae": 0.813569285403723,
+  "mse": 0.7310339488515348,
+  "rmse": 0.8550052332304959,
+  "mape": 0.8672643507219021
+}

@@ -44,8 +44,8 @@ def load_summary(domain: str, task: str, model: str) -> dict:
     return data
 
 
-def collect_external() -> dict | None:
-    root = RESULTS / 'external/cmu_evtol'
+def collect_external(dataset: str) -> dict | None:
+    root = RESULTS / 'external' / dataset
     if not root.exists():
         return None
     records = {}
@@ -86,9 +86,10 @@ def collect() -> dict:
         'standard_domains': standard,
         'four_level': four_level,
     }
-    external = collect_external()
-    if external is not None:
-        summary['external_cmu_evtol'] = external
+    for dataset in ('cmu_evtol', 'hydra'):
+        external = collect_external(dataset)
+        if external is not None:
+            summary[f'external_{dataset}'] = external
     return summary
 
 
@@ -220,6 +221,28 @@ def results_section(summary: dict, chinese: bool) -> str:
         for task in TASKS:
             lines += [f"#### {TASK_NAMES[task][1 if chinese else 0]}", '',
                       standard_table(summary['external_cmu_evtol'][task], models), '']
+    if 'external_hydra' in summary:
+        manifest = json.loads((RESULTS / 'external/hydra/manifest.json').read_text())
+        cells = manifest['cells']
+        point_cells = sum(cell['n_capacity_tests'] >= 1 for cell in cells)
+        point_tests = sum(cell['n_capacity_tests'] for cell in cells)
+        trajectory_cells = sum(cell['n_capacity_tests'] >= 2 for cell in cells)
+        rul_cells = sum((cell.get('first_observed_below_80_cycle') or 0) > 100
+                        for cell in cells)
+        rul_cell_label = 'cell' if rul_cells == 1 else 'cells'
+        if chinese:
+            lines += [
+                '### HYDRA 海事场景测评', '',
+                f'使用已有 Four-Level 权重直接测评 [HYDRA](https://doi.org/10.5281/zenodo.13318553)，不参与训练。32 块 3.5 Ah 电芯中，{point_cells} 块有可用的完整充电曲线与 SOH 检查；SOH Point 使用 {point_tests} 个实测容量点。容量由 SOH 检查的完整放电电流按时间积分得到；同一电芯只保留主要检查倍率的容量点。SOH Trajectory 使用 {trajectory_cells} 块至少有两次容量检查的电芯，圈间 SOH 线性插值；RUL 仅使用 {rul_cells} 块实测跨过 80% SOH 且 EOL 晚于前 100 圈的电芯。每个充电段重采样为 400 点；历史任务使用前 100 圈，轨迹指标限于模型输出的前 5,000 圈。RUL 以充电循环数表示，不是等效完整循环数。', '',
+            ]
+        else:
+            lines += [
+                '### HYDRA Maritime Scenario Evaluation', '',
+                f'Existing Four-Level checkpoints are evaluated without retraining on [HYDRA](https://doi.org/10.5281/zenodo.13318553). Of 32 cells rated at 3.5 Ah, {point_cells} have usable full charge curves and SOH check-ups; SOH Point uses {point_tests} measured capacity points. Capacity is obtained by amp-hour integration of complete check-up discharges, retaining the dominant check-up current per cell. SOH Trajectory uses {trajectory_cells} cells with at least two check-ups and linearly interpolates between them; RUL uses only {rul_cells} {rul_cell_label} observed crossing 80% SOH after the first 100 cycles. Each charge segment is resampled to 400 points; history tasks use the first 100 cycles, and trajectory metrics are limited to the fixed 5,000-cycle model output. RUL is expressed in charge-cycle counts rather than equivalent full cycles.', '',
+            ]
+        for task in TASKS:
+            lines += [f"#### {TASK_NAMES[task][1 if chinese else 0]}", '',
+                      standard_table(summary['external_hydra'][task], models), '']
     return '\n'.join(lines).rstrip() + '\n\n'
 
 

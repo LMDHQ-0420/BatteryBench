@@ -1,0 +1,16 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "checkpoint": "results/four_level/rul/micn/seed3/best.pt",
+  "task": "rul",
+  "model": "micn",
+  "seed": 3,
+  "n_samples": 100,
+  "n_batteries": 1,
+  "soh_labels": "first measured capacity test below 80% SOH",
+  "mae": 10002.195804138184,
+  "mse": 100110876.22765256,
+  "rmse": 10005.542275541718,
+  "mape": 0.8600340330299383,
+  "acc15": 0.0
+}

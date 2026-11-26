@@ -1,0 +1,16 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "checkpoint": "results/four_level/rul/gru/seed5/best.pt",
+  "task": "rul",
+  "model": "gru",
+  "seed": 5,
+  "n_samples": 100,
+  "n_batteries": 1,
+  "soh_labels": "first measured capacity test below 80% SOH",
+  "mae": 9635.098799743653,
+  "mse": 92862284.79290034,
+  "rmse": 9636.507914846557,
+  "mape": 0.8284693722909418,
+  "acc15": 0.0
+}

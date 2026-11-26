@@ -1,0 +1,101 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "task": "rul",
+  "model": "cnn_astlstm",
+  "n_seeds": 5,
+  "seeds": {
+    "1": {
+      "external_dataset": "hydra",
+      "source_domain": "four_level",
+      "checkpoint": "results/four_level/rul/cnn_astlstm/seed1/best.pt",
+      "task": "rul",
+      "model": "cnn_astlstm",
+      "seed": 1,
+      "n_samples": 100,
+      "n_batteries": 1,
+      "soh_labels": "first measured capacity test below 80% SOH",
+      "mae": 10614.17911376953,
+      "mse": 112663200.02171224,
+      "rmse": 10614.292252510868,
+      "mape": 0.9126551258615246,
+      "acc15": 0.0
+    },
+    "2": {
+      "external_dataset": "hydra",
+      "source_domain": "four_level",
+      "checkpoint": "results/four_level/rul/cnn_astlstm/seed2/best.pt",
+      "task": "rul",
+      "model": "cnn_astlstm",
+      "seed": 2,
+      "n_samples": 100,
+      "n_batteries": 1,
+      "soh_labels": "first measured capacity test below 80% SOH",
+      "mae": 10552.455750732423,
+      "mse": 111364754.88160694,
+      "rmse": 10552.950055866224,
+      "mape": 0.9073478719460379,
+      "acc15": 0.0
+    },
+    "3": {
+      "external_dataset": "hydra",
+      "source_domain": "four_level",
+      "checkpoint": "results/four_level/rul/cnn_astlstm/seed3/best.pt",
+      "task": "rul",
+      "model": "cnn_astlstm",
+      "seed": 3,
+      "n_samples": 100,
+      "n_batteries": 1,
+      "soh_labels": "first measured capacity test below 80% SOH",
+      "mae": 9979.061802368164,
+      "mse": 99595880.58527498,
+      "rmse": 9979.773573848004,
+      "mape": 0.8580448669276151,
+      "acc15": 0.0
+    },
+    "4": {
+      "external_dataset": "hydra",
+      "source_domain": "four_level",
+      "checkpoint": "results/four_level/rul/cnn_astlstm/seed4/best.pt",
+      "task": "rul",
+      "model": "cnn_astlstm",
+      "seed": 4,
+      "n_samples": 100,
+      "n_batteries": 1,
+      "soh_labels": "first measured capacity test below 80% SOH",
+      "mae": 10707.947018432616,
+      "mse": 114670849.1850287,
+      "rmse": 10708.44756185642,
+      "mape": 0.9207177143966138,
+      "acc15": 0.0
+    },
+    "5": {
+      "external_dataset": "hydra",
+      "source_domain": "four_level",
+      "checkpoint": "results/four_level/rul/cnn_astlstm/seed5/best.pt",
+      "task": "rul",
+      "model": "cnn_astlstm",
+      "seed": 5,
+      "n_samples": 100,
+      "n_batteries": 1,
+      "soh_labels": "first measured capacity test below 80% SOH",
+      "mae": 11187.074106750488,
+      "mse": 125153086.70694323,
+      "rmse": 11187.184038306656,
+      "mape": 0.9619152284394231,
+      "acc15": 0.0
+    }
+  },
+  "statistics": {
+    "mean": {
+      "rmse": 10608.529496477635,
+      "mae": 10608.143558410644,
+      "mape": 0.9121361615142428
+    },
+    "std": {
+      "rmse": 385.55959134380436,
+      "mae": 385.7467371401649,
+      "mape": 0.03316824910921463
+    }
+  }
+}

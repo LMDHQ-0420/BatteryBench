@@ -1,0 +1,101 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "task": "rul",
+  "model": "autoformer",
+  "n_seeds": 5,
+  "seeds": {
+    "1": {
+      "external_dataset": "hydra",
+      "source_domain": "four_level",
+      "checkpoint": "results/four_level/rul/autoformer/seed1/best.pt",
+      "task": "rul",
+      "model": "autoformer",
+      "seed": 1,
+      "n_samples": 100,
+      "n_batteries": 1,
+      "soh_labels": "first measured capacity test below 80% SOH",
+      "mae": 9558.948413085938,
+      "mse": 91495667.83189929,
+      "rmse": 9565.336786119937,
+      "mape": 0.8219216176342163,
+      "acc15": 0.0
+    },
+    "2": {
+      "external_dataset": "hydra",
+      "source_domain": "four_level",
+      "checkpoint": "results/four_level/rul/autoformer/seed2/best.pt",
+      "task": "rul",
+      "model": "autoformer",
+      "seed": 2,
+      "n_samples": 100,
+      "n_batteries": 1,
+      "soh_labels": "first measured capacity test below 80% SOH",
+      "mae": 9223.863402099609,
+      "mse": 85322160.5310367,
+      "rmse": 9236.999541573914,
+      "mape": 0.7931094928718495,
+      "acc15": 0.0
+    },
+    "3": {
+      "external_dataset": "hydra",
+      "source_domain": "four_level",
+      "checkpoint": "results/four_level/rul/autoformer/seed3/best.pt",
+      "task": "rul",
+      "model": "autoformer",
+      "seed": 3,
+      "n_samples": 100,
+      "n_batteries": 1,
+      "soh_labels": "first measured capacity test below 80% SOH",
+      "mae": 9478.330503540039,
+      "mse": 90037543.66137218,
+      "rmse": 9488.811498885,
+      "mape": 0.8149897251539158,
+      "acc15": 0.0
+    },
+    "4": {
+      "external_dataset": "hydra",
+      "source_domain": "four_level",
+      "checkpoint": "results/four_level/rul/autoformer/seed4/best.pt",
+      "task": "rul",
+      "model": "autoformer",
+      "seed": 4,
+      "n_samples": 100,
+      "n_batteries": 1,
+      "soh_labels": "first measured capacity test below 80% SOH",
+      "mae": 9117.62001525879,
+      "mse": 83436672.12734793,
+      "rmse": 9134.367636971261,
+      "mape": 0.783974205955184,
+      "acc15": 0.0
+    },
+    "5": {
+      "external_dataset": "hydra",
+      "source_domain": "four_level",
+      "checkpoint": "results/four_level/rul/autoformer/seed5/best.pt",
+      "task": "rul",
+      "model": "autoformer",
+      "seed": 5,
+      "n_samples": 100,
+      "n_batteries": 1,
+      "soh_labels": "first measured capacity test below 80% SOH",
+      "mae": 9314.26400390625,
+      "mse": 87050651.54122259,
+      "rmse": 9330.093865616926,
+      "mape": 0.8008825454777516,
+      "acc15": 0.0
+    }
+  },
+  "statistics": {
+    "mean": {
+      "rmse": 9351.121865833407,
+      "mae": 9338.605267578125,
+      "mape": 0.8029755174185833
+    },
+    "std": {
+      "rmse": 158.30031240674361,
+      "mae": 161.65823077725662,
+      "mape": 0.013900105827795025
+    }
+  }
+}

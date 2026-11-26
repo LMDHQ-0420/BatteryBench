@@ -1,0 +1,16 @@
+{
+  "external_dataset": "hydra",
+  "source_domain": "four_level",
+  "checkpoint": "results/four_level/rul/dlinear/seed1/best.pt",
+  "task": "rul",
+  "model": "dlinear",
+  "seed": 1,
+  "n_samples": 100,
+  "n_batteries": 1,
+  "soh_labels": "first measured capacity test below 80% SOH",
+  "mae": 10812.291006469726,
+  "mse": 116906196.04163066,
+  "rmse": 10812.31686742627,
+  "mape": 0.9296896824135621,
+  "acc15": 0.0
+}
